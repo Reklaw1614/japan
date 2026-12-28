@@ -1,5 +1,5 @@
 /* Keeps the last good copy so the page opens without a connection. Shared data is cached by the page itself. */
-const V='8',ALL=['./','boot.js?v='+V,'page.bin?v='+V,'icon.png'];
+const V='9',ALL=['./','boot.js?v='+V,'page.bin?v='+V,'icon.png'];
 const ok=(p,r)=>r.ok&&!((p.endsWith('.bin')||p.endsWith('.js'))&&(r.headers.get('content-type')||'').toLowerCase().includes('text/html'));
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open('japan').then(c=>Promise.all(ALL.map(async u=>{try{const r=await fetch(u);if(ok(u.split('?')[0],r))await c.put(new URL(u,self.registration.scope).href,r)}catch(x){}}))))});
 self.addEventListener('activate',e=>e.waitUntil((async()=>{const c=await caches.open('japan');for(const q of await c.keys()){const o=new URL(q.url);if(o.search&&!(+o.searchParams.get('v')>=V-1))await c.delete(q)}await self.clients.claim()})()));
